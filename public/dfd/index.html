@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tezpur University Alumni Platform | Master DFD Portal &amp; Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (typeof mermaid === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"><\/script>');
+    }
+  </script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --card-bg: #090d14;
+      --panel-bg: #0e1522;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(52, 127, 229, 0.4);
+      --blue: #347fe5;
+      --blue-hover: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #030303;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-bar {
+      background: #080c14;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      transition: all 0.2s;
+      cursor: pointer;
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      font-family: inherit;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+    .nav-link.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: rgba(52, 127, 229, 0.08);
+    }
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #090e18 0%, #030508 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 0;
+      padding: 36px 32px;
+      margin-bottom: 32px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 880px;
+      line-height: 1.7;
+    }
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .file-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      overflow: visible;
+      min-height: 220px;
+    }
+    .file-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      background: #0d1422;
+    }
+    .file-card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    .file-card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .file-card-btn {
+      align-self: flex-start;
+      background: rgba(52, 127, 229, 0.12);
+      color: var(--blue);
+      border: 1px solid var(--border-blue);
+      border-radius: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      transition: all 0.2s;
+    }
+    .file-card:hover .file-card-btn {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .diagram-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(52, 127, 229, 0.16);
+      color: var(--blue);
+      border-radius: 0;
+    }
+    .diagram-container {
+      background: #020408;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 32px 24px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .diagram-container .mermaid {
+      display: inline-block;
+      min-width: 100%;
+      text-align: center;
+    }
+    .diagram-container .mermaid svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      background: #030303;
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Tezpur University Alumni Platform</div>
+      <div class="brand-sub">Master DFD Portal and Architectural Specifications</div>
+    </div>
+    <span class="badge">Unified Hub</span>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="#quick-files" class="nav-link active">All DFD Files</a>
+    <a href="#section-l0" class="nav-link">Level 0: Context</a>
+    <a href="#section-l1" class="nav-link">Level 1: System Overview</a>
+    <a href="#section-l2-reg" class="nav-link">Level 2: Scoped Verification</a>
+    <a href="#section-l2-sub" class="nav-link">Level 2: Sub-Admin and Depts</a>
+    <a href="#section-l2-student" class="nav-link">Level 2: Alumni and Student Flow</a>
+    <a href="06_project_flow_documentation.html" class="nav-link">Full Documentation</a>
+  </nav>
+
+  <main>
+    <!-- HERO BOX -->
+    <div class="hero-box">
+      <div class="hero-title">Architectural Data Flow Diagrams</div>
+      <p class="hero-desc">
+        Complete multi-tier pipeline specifications for Tezpur University: from public alumni registration and strict department-scoped Sub-Admin verification across all 32 departments, to Super Admin university governance and exclusive department-defaulted student experiences.
+      </p>
+    </div>
+
+    <!-- QUICK FILE ACCESS CARDS (CLEAN TITLES, NO EYEBROWS, NO DASHES) -->
+    <h2 id="quick-files" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #fff; margin-bottom: 20px;">
+      Direct Standalone DFD Files
+    </h2>
+    <div class="file-grid">
+      <a href="01_level_0_context.html" class="file-card">
+        <div>
+          <div class="file-card-title">Level 0: Context Diagram</div>
+          <p class="file-card-desc">
+            System boundary and bidirectional data flows across all 5 external entities: Public Visitors, Verified Alumni, Enrolled Students, Department Sub-Admins, and Super Admin.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Level 0 &rarr;</div>
+      </a>
+
+      <a href="02_level_1_system_overview.html" class="file-card">
+        <div>
+          <div class="file-card-title">Level 1: System Overview</div>
+          <p class="file-card-desc">
+            System decomposition into 6 core operational subsystems and 8 authoritative data stores D1 through D8.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Level 1 &rarr;</div>
+      </a>
+
+      <a href="03_level_2_registration_verification.html" class="file-card">
+        <div>
+          <div class="file-card-title">Level 2: Scoped Verification</div>
+          <p class="file-card-desc">
+            Public alumni application intake, department queue partitioning, Sub-Admin review, Super Admin override, and credential issuance.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Level 2 Verification &rarr;</div>
+      </a>
+
+      <a href="04_level_2_subadmin_departments.html" class="file-card">
+        <div>
+          <div class="file-card-title">Level 2: Department Governance</div>
+          <p class="file-card-desc">
+            Super Admin provisions Sub-Admins across the 32 official Tezpur University academic departments, with password self-service and department content publishing.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Level 2 Governance &rarr;</div>
+      </a>
+
+      <a href="05_level_2_alumni_student_flow.html" class="file-card">
+        <div>
+          <div class="file-card-title">Level 2: Alumni and Student Flow</div>
+          <p class="file-card-desc">
+            Alumni job and event submissions with department tags, student academic context resolution, default department filtering, fixed right filters, and RSVPs.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Level 2 Student Portal &rarr;</div>
+      </a>
+
+      <a href="06_project_flow_documentation.html" class="file-card">
+        <div>
+          <div class="file-card-title">Project Architecture Manual</div>
+          <p class="file-card-desc">
+            Full technical specifications: user journeys for all 5 personas, 32 TU department directory, route mapping, and database entity models.
+          </p>
+        </div>
+        <div class="file-card-btn">Open Documentation &rarr;</div>
+      </a>
+    </div>
+
+    <!-- INLINE DIAGRAM SECTION: LEVEL 0 -->
+    <section id="section-l0" class="diagram-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Level 0: System Context Diagram</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+            Boundary of Tezpur University Alumni and Student Platform interacting with 5 external entities.
+          </p>
+        </div>
+        <a href="01_level_0_context.html" class="badge" style="text-decoration: none;">View Standalone &rarr;</a>
+      </div>
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef system fill:#0f172a,stroke:#60a5fa,stroke-width:3px,color:#ffffff;
+
+    E1["Public Visitor / Applicant"]:::entity
+    E2["Verified Alumni"]:::entity
+    E3["Enrolled Student"]:::entity
+    E4["Department Sub-Admin"]:::entity
+    E5["Super Admin"]:::entity
+
+    SYS(("0.0<br/>Tezpur University Alumni<br/>and Student Platform<br/>(Core Pipeline)")):::system
+
+    E1 -- "1. View Public Pages<br/>2. Submit Alumni Registration" --> SYS
+    SYS -- "1. Public Stories and Academic Info<br/>2. Application Receipt" --> E1
+
+    E2 -- "1. Alumni Credentials Login<br/>2. Submit Stories, Jobs and Events" --> SYS
+    SYS -- "1. Alumni Dashboard<br/>2. Publishing Status" --> E2
+
+    E3 -- "1. Student Login (Roll No / Email)<br/>2. Filter Dept Events and Jobs<br/>3. Submit RSVPs" --> SYS
+    SYS -- "1. Student Portal (Replica UI)<br/>2. Dept-Filtered Events and Jobs<br/>3. RSVP Confirmation" --> E3
+
+    E4 -- "1. Sub-Admin Login (Dept Credentials)<br/>2. Approve or Reject Dept Alumni<br/>3. Manage Dept Content" --> SYS
+    SYS -- "1. Dept-Scoped Dashboard<br/>2. Scoped Pending Applications<br/>3. Generated Credentials" --> E4
+
+    E5 -- "1. Super Admin Master Login<br/>2. Create Dept Sub-Admins (32 Depts)<br/>3. University-Wide Override<br/>4. Audit Trail Inspection" --> SYS
+    SYS -- "1. Master Command Center<br/>2. Sub-Admin Roster<br/>3. University-Wide Verification" --> E5
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE DIAGRAM SECTION: LEVEL 1 -->
+    <section id="section-l1" class="diagram-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Level 1: System Overview (6 Processes and 8 Data Stores)</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+            Core subsystem decomposition with authoritative data stores D1 through D8.
+          </p>
+        </div>
+        <a href="02_level_1_system_overview.html" class="badge" style="text-decoration: none;">View Standalone &rarr;</a>
+      </div>
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E1["Public Visitor / Applicant"]:::entity
+    E2["Verified Alumni"]:::entity
+    E3["Enrolled Student"]:::entity
+    E4["Department Sub-Admin"]:::entity
+    E5["Super Admin"]:::entity
+
+    P1(("1.0<br/>Authentication and<br/>RBAC Session")):::process
+    P2(("2.0<br/>Registration and<br/>Scoped Verification")):::process
+    P3(("3.0<br/>Department and<br/>Sub-Admin Governance")):::process
+    P4(("4.0<br/>Alumni Portal and<br/>Contribution Services")):::process
+    P5(("5.0<br/>Student Exclusive<br/>Experience Engine")):::process
+    P6(("6.0<br/>Public Community<br/>Exploration")):::process
+
+    D1[("D1: User Auth Accounts")]:::datastore
+    D2[("D2: Alumni Verification Records")]:::datastore
+    D3[("D3: Student Enrollment Records")]:::datastore
+    D4[("D4: Academic Depts Catalog (32 Depts)")]:::datastore
+    D5[("D5: Events and Notices Datastore")]:::datastore
+    D6[("D6: Jobs and Referrals Datastore")]:::datastore
+    D7[("D7: Community Stories Datastore")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    E2 -- "Alumni Credentials" --> P1
+    E3 -- "Student Credentials" --> P1
+    E4 -- "Sub-Admin Credentials" --> P1
+    E5 -- "Super Admin Credentials" --> P1
+    P1 --> D1
+    D1 --> P1
+    P1 -- "Scoped Dept Session" --> P2
+    P1 -- "Super Admin Session" --> P3
+    P1 -- "Alumni Session" --> P4
+    P1 -- "Student Session (with Dept ID)" --> P5
+    P1 -- "Auth Audit Event" --> D8
+
+    E1 -- "Application (with Dept Tag)" --> P2
+    P2 --> D2
+    D4 -- "32 Departments List" --> P2
+    P2 -- "Fetch Scoped Pending Queue" --> E4
+    E4 -- "Approve or Reject Action" --> P2
+    P2 -- "Fetch University-Wide Queue" --> E5
+    E5 -- "Global Approval or Override" --> P2
+    P2 -- "Issue Generated Credentials" --> D1
+    P2 -- "Update Verification Status" --> D2
+    P2 -- "Log Approval Decision" --> D8
+
+    E5 -- "Create Sub-Admin" --> P3
+    P3 --> D4
+    D4 --> P3
+    P3 -- "Store Sub-Admin (role: dept_admin)" --> D1
+    P3 -- "Log Governance Action" --> D8
+    E4 -- "Change Password" --> P3
+    E5 -- "Change Password" --> P3
+    P3 -- "Update Password Hash" --> D1
+
+    E2 -- "Submit Story" --> P4
+    P4 -- "Store Story" --> D7
+    E2 -- "Post Job or Referral" --> P4
+    P4 -- "Store Job" --> D6
+    E2 -- "Propose Event" --> P4
+    P4 -- "Store Event" --> D5
+    P4 -- "Log Alumni Post" --> D8
+
+    D3 -- "Read Student Academic Record" --> P5
+    E3 -- "View Filtered Events or Jobs" --> P5
+    D5 -- "Events Data" --> P5
+    D6 -- "Jobs Data" --> P5
+    D4 -- "Dept Names" --> P5
+    E3 -- "Submit Event RSVP" --> P5
+    P5 -- "Store Student RSVP" --> D5
+    P5 -- "Log Student Interaction" --> D8
+
+    E1 -- "Browse Public Portal" --> P6
+    P6 --> D7
+    D7 --> P6
+    P6 --> D4
+    D4 --> P6
+    P6 -- "Public Stories and Academic Info" --> E1
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE DIAGRAM SECTION: LEVEL 2 - REGISTRATION & VERIFICATION -->
+    <section id="section-l2-reg" class="diagram-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Level 2: Process 2.0 Registration and Scoped Verification</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+            Department Sub-Admin review isolation, Super Admin override, and credential issuance.
+          </p>
+        </div>
+        <a href="03_level_2_registration_verification.html" class="badge" style="text-decoration: none;">View Standalone &rarr;</a>
+      </div>
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E1["Public Applicant"]:::entity
+    E4["Dept Sub-Admin (e.g. CSE)"]:::entity
+    E5["Super Admin"]:::entity
+
+    P21(("2.1<br/>Application Intake<br/>and Dept Validation")):::process
+    P22(("2.2<br/>Queue Partitioning<br/>and Scoping Engine")):::process
+    P23(("2.3<br/>Dept Sub-Admin<br/>Scoped Review")):::process
+    P24(("2.4<br/>Super Admin<br/>Global Review")):::process
+    P25(("2.5<br/>Decision Routing<br/>and Verification")):::process
+    P26(("2.6<br/>Credential Issuance<br/>and Account Creation")):::process
+    P27(("2.7<br/>Rejection Handling<br/>and Notice")):::process
+
+    D1[("D1: User Auth Accounts")]:::datastore
+    D2[("D2: Alumni Records Queue")]:::datastore
+    D4[("D4: TU Depts Catalog")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    E1 -- "1. Name, Email, Batch<br/>2. Selected Department ID" --> P21
+    D4 -- "Validate Dept ID" --> P21
+    P21 -- "Insert Record (status: pending)" --> D2
+
+    D2 -- "Read Pending Applications" --> P22
+    P22 -- "Filtered: deptId matches currentAdmin.deptId" --> P23
+    E4 -- "Scoped Review and Decision" --> P23
+    P23 -- "Decision Payload" --> P25
+
+    P22 -- "All Applications (University-Wide)" --> P24
+    E5 -- "Master Review and Override" --> P24
+    P24 -- "Decision Payload" --> P25
+
+    P25 -- "APPROVED" --> P26
+    P26 -- "Write Alumni ID and Password" --> D1
+    P26 -- "Update status: approved" --> D2
+    P26 -- "Log Approval" --> D8
+    P26 -- "Alumni ID and Dashboard Password" --> E1
+
+    P25 -- "REJECTED" --> P27
+    P27 -- "Update status: rejected" --> D2
+    P27 -- "Log Rejection" --> D8
+    P27 -- "Rejection Notice" --> E1
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE DIAGRAM SECTION: LEVEL 2 - SUB-ADMIN & DEPTS -->
+    <section id="section-l2-sub" class="diagram-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Level 2: Process 3.0 Sub-Admin Creation and Dept Governance</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+            Super Admin provisions department sub-admins from 32 official TU academic departments.
+          </p>
+        </div>
+        <a href="04_level_2_subadmin_departments.html" class="badge" style="text-decoration: none;">View Standalone &rarr;</a>
+      </div>
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E5["Super Admin"]:::entity
+    E4["Dept Sub-Admin"]:::entity
+
+    P31(("3.1<br/>Query 32 TU<br/>Academic Depts")):::process
+    P32(("3.2<br/>Sub-Admin Intake<br/>and Conflict Check")):::process
+    P33(("3.3<br/>Role Binding and<br/>Credential Creation")):::process
+    P34(("3.4<br/>Dept Content<br/>Manager (Events/Posts)")):::process
+    P35(("3.5<br/>Password Management<br/>and Security Guard")):::process
+
+    D1[("D1: User Auth Accounts")]:::datastore
+    D4[("D4: Academic Depts Catalog")]:::datastore
+    D5[("D5: Events Datastore")]:::datastore
+    D7[("D7: Stories Datastore")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    P31 --> D4
+    D4 --> P31
+    P31 -- "32 Departments Dropdown" --> E5
+
+    E5 -- "Create Sub-Admin (Name, Dept, Pass)" --> P32
+    P32 --> D1
+    D1 --> P32
+    P32 -- "Validated Input" --> P33
+    P33 -- "Write User (role: dept_admin, deptId)" --> D1
+    P33 -- "Log Sub-Admin Created" --> D8
+    P33 -- "Success Confirmation" --> E5
+
+    E4 -- "Create or Delete Dept Event" --> P34
+    P34 -- "Store Dept Event" --> D5
+    E4 -- "Publish Dept News or Post" --> P34
+    P34 -- "Store Dept Story" --> D7
+    P34 -- "Log Content Modification" --> D8
+
+    E4 -- "Change Password" --> P35
+    E5 -- "Change Password" --> P35
+    P35 --> D1
+    D1 --> P35
+    P35 -- "Update Password Hash" --> D1
+    P35 -- "Log Password Change" --> D8
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE DIAGRAM SECTION: LEVEL 2 - ALUMNI & STUDENT PIPELINE -->
+    <section id="section-l2-student" class="diagram-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Level 2: Processes 4.0 and 5.0 Alumni and Student Pipeline</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+            Verified alumni job and event submissions and department-defaulted student experience with fixed filters.
+          </p>
+        </div>
+        <a href="05_level_2_alumni_student_flow.html" class="badge" style="text-decoration: none;">View Standalone &rarr;</a>
+      </div>
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E2["Verified Alumni"]:::entity
+    E3["Enrolled Student"]:::entity
+
+    P41(("4.1<br/>Job Referral and<br/>Internship Ingestion")):::process
+    P42(("4.2<br/>Event Proposal and<br/>Webinar Submission")):::process
+
+    P51(("5.1<br/>Student Identity and<br/>Dept Context Resolution")):::process
+    P52(("5.2<br/>Department-Default<br/>Filter Engine")):::process
+    P53(("5.3<br/>Multi-Department<br/>Filter Switcher")):::process
+    P54(("5.4<br/>Event RSVP and<br/>Referral Dispatcher")):::process
+    P55(("5.5<br/>Hover Profile and<br/>Credential Self-Service")):::process
+
+    D3[("D3: Student Enrollment Records")]:::datastore
+    D4[("D4: Academic Depts Catalog")]:::datastore
+    D5[("D5: Events and RSVPs Datastore")]:::datastore
+    D6[("D6: Jobs and Referrals Datastore")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    E2 -- "Post Job (with Target Dept)" --> P41
+    P41 -- "Store Job Opportunity" --> D6
+    P41 -- "Log Job Posting" --> D8
+
+    E2 -- "Propose Event (with Dept Tag)" --> P42
+    P42 -- "Store Proposed Event" --> D5
+    P42 -- "Log Event Proposal" --> D8
+
+    E3 -- "Student Login Session" --> P51
+    D3 -- "Fetch Student Dept ID" --> P51
+    P51 -- "Student Academic Context" --> P52
+
+    D5 -- "Events Stream" --> P52
+    D6 -- "Jobs Stream" --> P52
+    P52 -- "Default View: Matches Student Dept" --> E3
+
+    E3 -- "Toggle: All Depts or Dropdown" --> P53
+    D4 -- "32 TU Departments List" --> P53
+    P53 --> D5
+    D5 --> P53
+    P53 --> D6
+    D6 --> P53
+    P53 -- "Filtered View (Fixed Right UI)" --> E3
+
+    E3 -- "Click RSVP" --> P54
+    P54 -- "Record Student RSVP" --> D5
+    P54 -- "Registered Badge Status" --> E3
+
+    E3 -- "Hover Name Dropdown Action" --> P55
+    P55 --> D3
+    D3 --> P55
+    P55 -- "Update Profile or Password" --> D3
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tezpur University Alumni and Student Platform | Master Architecture and DFD Portal
+  </footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#020408',
+        primaryColor: '#1e293b',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#60a5fa',
+        secondaryColor: '#0f172a',
+        tertiaryColor: '#172554',
+        fontFamily: 'DM Sans, sans-serif'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+  </script>
+</body>
+</html>

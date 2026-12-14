@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Flow &amp; Architecture Manual | Tezpur University Alumni Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --card-bg: #090d14;
+      --panel-bg: #0e1522;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(52, 127, 229, 0.4);
+      --blue: #347fe5;
+      --blue-hover: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #030303;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-bar {
+      background: #080c14;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+    .nav-link.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: rgba(52, 127, 229, 0.08);
+    }
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #fff;
+      font-weight: 700;
+    }
+    h1 { font-size: 32px; margin-bottom: 8px; }
+    h2 { font-size: 24px; margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 18px; color: var(--blue); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+    p { margin-bottom: 14px; font-size: 14px; color: #cbd5e1; line-height: 1.7; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(52, 127, 229, 0.16);
+      color: var(--blue);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: #020408;
+      border: 1px solid var(--border);
+      padding: 18px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #93c5fd;
+      line-height: 1.5;
+    }
+    ul, ol {
+      margin: 14px 0 18px 24px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .dept-box {
+      background: #05080f;
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+    .dept-box-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    footer {
+      background: #030303;
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Tezpur University Alumni Platform</div>
+      <div class="brand-sub">Architectural Data Flow Diagrams (DFD)</div>
+    </div>
+    <span class="badge">Master Documentation</span>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-link">&larr; Master Portal</a>
+    <a href="01_level_0_context.html" class="nav-link">Level 0: Context</a>
+    <a href="02_level_1_system_overview.html" class="nav-link">Level 1: System Overview</a>
+    <a href="03_level_2_registration_verification.html" class="nav-link">Level 2: Scoped Verification</a>
+    <a href="04_level_2_subadmin_departments.html" class="nav-link">Level 2: Sub-Admin and Depts</a>
+    <a href="05_level_2_alumni_student_flow.html" class="nav-link">Level 2: Alumni and Student Flow</a>
+    <a href="06_project_flow_documentation.html" class="nav-link active">Project Flow Documentation</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h1>Tezpur University Alumni &amp; Student Platform</h1>
+      <p style="color: var(--text-muted); font-size: 15px;">
+        Complete architectural specification, scoped security model, user journeys, data store dictionary, and route mapping.
+      </p>
+
+      <h2>1. Executive Summary &amp; Core Innovations</h2>
+      <p>
+        The platform serves over three decades of Tezpur University graduates, researchers, and enrolled students across 32 academic departments. Key architectural pillars include:
+      </p>
+      <ul>
+        <li><strong>Strict Department-Level Scoping:</strong> Department Sub-Admins can only view, approve, or reject alumni applicants from their assigned department. Super Admin retains global authority.</li>
+        <li><strong>Icon-Free, Fixed Admin Navigation:</strong> Clean typographic sidebar with sticky positioning, eliminating desynchronized scrolling and client-side role toggling.</li>
+        <li><strong>Student Exclusive Hub:</strong> The public site completely omits events and job listings; <code>/events</code> automatically routes to <code>/student/events</code>.</li>
+        <li><strong>Non-Dancing Department Filters:</strong> Right-aligned, fixed-width filter bars prevent layout bouncing when switching between "My Department" and "All Departments".</li>
+        <li><strong>Pure Rectangular Geometry:</strong> Zero border radius (<code>border-radius: 0</code>) across all buttons, cards, tags, and inputs site-wide.</li>
+      </ul>
+
+      <h2>2. Official Tezpur University Academic Structure (32 Departments)</h2>
+      <div class="dept-grid">
+        <div class="dept-box">
+          <div class="dept-box-title">School of Engineering (SOE)</div>
+          <ul style="margin: 0; padding-left: 16px; font-size: 12px; color: var(--text-muted);">
+            <li>Computer Science and Engineering (CSE)</li>
+            <li>Electronics and Communication Engineering (ECE)</li>
+            <li>Mechanical Engineering (ME)</li>
+            <li>Civil Engineering (CE)</li>
+            <li>Electrical Engineering (EE)</li>
+            <li>Energy</li>
+            <li>Food Engineering and Technology (FET)</li>
+            <li>Design</li>
+          </ul>
+        </div>
+        <div class="dept-box">
+          <div class="dept-box-title">School of Sciences (SOS)</div>
+          <ul style="margin: 0; padding-left: 16px; font-size: 12px; color: var(--text-muted);">
+            <li>Mathematical Sciences</li>
+            <li>Physical Sciences</li>
+            <li>Chemical Sciences</li>
+            <li>Molecular Biology &amp; Biotechnology (MBBT)</li>
+            <li>Environmental Science</li>
+          </ul>
+        </div>
+        <div class="dept-box">
+          <div class="dept-box-title">School of Humanities &amp; Social Sciences (SHSS)</div>
+          <ul style="margin: 0; padding-left: 16px; font-size: 12px; color: var(--text-muted);">
+            <li>English</li>
+            <li>Hindi</li>
+            <li>Assamese</li>
+            <li>Linguistics and Language Technology</li>
+            <li>Mass Communication and Journalism (MCJ)</li>
+            <li>Sociology</li>
+            <li>Social Work</li>
+            <li>Education</li>
+            <li>Cultural Studies</li>
+          </ul>
+        </div>
+        <div class="dept-box">
+          <div class="dept-box-title">School of Management Sciences (SOMS)</div>
+          <ul style="margin: 0; padding-left: 16px; font-size: 12px; color: var(--text-muted);">
+            <li>Business Administration</li>
+            <li>Commerce</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>3. Role-Based Permissions Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Access Boundary</th>
+            <th>Verification Permissions</th>
+            <th>Content Creation Scope</th>
+            <th>Password Management</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>super_admin</code></td>
+            <td>University-Wide (32 Departments)</td>
+            <td>Full approval authority across all schools</td>
+            <td>University-wide announcements, events, sub-admin creation</td>
+            <td>Self-service password update</td>
+          </tr>
+          <tr>
+            <td><code>dept_admin</code></td>
+            <td>Assigned Department ONLY</td>
+            <td>Restricted strictly to assigned department applicants</td>
+            <td>Department events, workshops, notices</td>
+            <td>Self-service password update</td>
+          </tr>
+          <tr>
+            <td><code>alumni</code></td>
+            <td>Alumni Portal (/alumni)</td>
+            <td>Can submit application and view status</td>
+            <td>Can post job referrals, stories, propose events</td>
+            <td>Self-service password update</td>
+          </tr>
+          <tr>
+            <td><code>student</code></td>
+            <td>Student Portal (/student)</td>
+            <td>N/A (Enrolled student status)</td>
+            <td>RSVP for events, apply for jobs, update profile</td>
+            <td>Self-service password update</td>
+          </tr>
+          <tr>
+            <td><code>public</code></td>
+            <td>Public Website</td>
+            <td>Can submit registration application</td>
+            <td>Zero content creation (Read-only public site)</td>
+            <td>N/A</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Application Route Mapping</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Target Audience</th>
+            <th>Component</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/</code></td>
+            <td>Public</td>
+            <td><code>HomePage</code></td>
+            <td>Public showcase, heritage overview, news snippets, Join Network modal.</td>
+          </tr>
+          <tr>
+            <td><code>/about</code></td>
+            <td>Public</td>
+            <td><code>AboutPage</code></td>
+            <td>About community, four network pillars, academic degree programs.</td>
+          </tr>
+          <tr>
+            <td><code>/stories</code></td>
+            <td>Public</td>
+            <td><code>StoriesPage</code></td>
+            <td>Curated alumni achievements and career journeys.</td>
+          </tr>
+          <tr>
+            <td><code>/events</code></td>
+            <td>Public Redirect</td>
+            <td><code>Navigate</code></td>
+            <td>Redirects automatically to <code>/student/events</code> (exclusive to students).</td>
+          </tr>
+          <tr>
+            <td><code>/student</code></td>
+            <td>Students</td>
+            <td><code>StudentHomePage</code></td>
+            <td>Student home feed with academic news and opportunities.</td>
+          </tr>
+          <tr>
+            <td><code>/student/events</code></td>
+            <td>Students</td>
+            <td><code>StudentEventsPage</code></td>
+            <td>Department-default calendar with non-dancing filter controls and RSVPs.</td>
+          </tr>
+          <tr>
+            <td><code>/student/jobs</code></td>
+            <td>Students</td>
+            <td><code>StudentJobsPage</code></td>
+            <td>Alumni job openings &amp; referrals with department focus selector.</td>
+          </tr>
+          <tr>
+            <td><code>/admin</code></td>
+            <td>Admins</td>
+            <td><code>AdminApp</code></td>
+            <td>Admin command center (Sub-Admin creation, Scoped Approvals, Content).</td>
+          </tr>
+          <tr>
+            <td><code>/alumni</code></td>
+            <td>Alumni</td>
+            <td><code>AlumniApp</code></td>
+            <td>Alumni portal for publishing stories, job referrals, and proposing events.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    Tezpur University Alumni &amp; Student Platform | Project Flow Documentation
+  </footer>
+</body>
+</html>
+

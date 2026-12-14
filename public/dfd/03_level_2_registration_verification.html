@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 DFD: Scoped Verification | Tezpur University Alumni Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (typeof mermaid === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"><\/script>');
+    }
+  </script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --card-bg: #090d14;
+      --panel-bg: #0e1522;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(52, 127, 229, 0.4);
+      --blue: #347fe5;
+      --blue-hover: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #030303;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-bar {
+      background: #080c14;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+    .nav-link.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: rgba(52, 127, 229, 0.08);
+    }
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(52, 127, 229, 0.16);
+      color: var(--blue);
+      border-radius: 0;
+    }
+    .diagram-container {
+      background: #020408;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .diagram-container .mermaid {
+      display: inline-block;
+      min-width: 100%;
+      text-align: center;
+    }
+    .diagram-container .mermaid svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer {
+      background: #030303;
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Tezpur University Alumni Platform</div>
+      <div class="brand-sub">Architectural Data Flow Diagrams (DFD)</div>
+    </div>
+    <span class="badge">Level 2 Process 2.0</span>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-link">&larr; Master Portal</a>
+    <a href="01_level_0_context.html" class="nav-link">Level 0: Context</a>
+    <a href="02_level_1_system_overview.html" class="nav-link">Level 1: System Overview</a>
+    <a href="03_level_2_registration_verification.html" class="nav-link active">Level 2: Scoped Verification</a>
+    <a href="04_level_2_subadmin_departments.html" class="nav-link">Level 2: Sub-Admin and Depts</a>
+    <a href="05_level_2_alumni_student_flow.html" class="nav-link">Level 2: Alumni and Student Flow</a>
+    <a href="06_project_flow_documentation.html" class="nav-link">Project Flow Documentation</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Level 2 DFD: Process 2.0 Registration &amp; Scoped Verification</h1>
+          <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px;">
+            Detailed decomposition of public alumni intake, department queue isolation, Sub-Admin review, Super Admin override, and credential issuance.
+          </p>
+        </div>
+        <span class="badge">Strict Scoped Isolation</span>
+      </div>
+
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E1["Public Applicant"]:::entity
+    E4["Dept Sub-Admin (e.g. CSE)"]:::entity
+    E5["Super Admin"]:::entity
+
+    P21(("2.1<br/>Application Intake<br/>and Dept Validation")):::process
+    P22(("2.2<br/>Queue Partitioning<br/>and Scoping Engine")):::process
+    P23(("2.3<br/>Dept Sub-Admin<br/>Scoped Review")):::process
+    P24(("2.4<br/>Super Admin<br/>Global Review")):::process
+    P25(("2.5<br/>Decision Routing<br/>and Verification")):::process
+    P26(("2.6<br/>Credential Issuance<br/>and Account Creation")):::process
+    P27(("2.7<br/>Rejection Handling<br/>and Notice")):::process
+
+    D1[("D1: User Auth Accounts")]:::datastore
+    D2[("D2: Alumni Records Queue")]:::datastore
+    D4[("D4: TU Depts Catalog")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    E1 -- "1. Name, Email, Batch<br/>2. Selected Department ID" --> P21
+    D4 -- "Validate Dept ID" --> P21
+    P21 -- "Insert Record (status: pending)" --> D2
+
+    D2 -- "Read Pending Applications" --> P22
+    P22 -- "Filtered: deptId matches currentAdmin.deptId" --> P23
+    E4 -- "Scoped Review and Decision" --> P23
+    P23 -- "Decision Payload" --> P25
+
+    P22 -- "All Applications (University-Wide)" --> P24
+    E5 -- "Master Review and Override" --> P24
+    P24 -- "Decision Payload" --> P25
+
+    P25 -- "APPROVED" --> P26
+    P26 -- "Write Alumni ID and Password" --> D1
+    P26 -- "Update status: approved" --> D2
+    P26 -- "Log Approval" --> D8
+    P26 -- "Alumni ID and Dashboard Password" --> E1
+
+    P25 -- "REJECTED" --> P27
+    P27 -- "Update status: rejected" --> D2
+    P27 -- "Log Rejection" --> D8
+    P27 -- "Rejection Notice" --> E1
+        </div>
+      </div>
+
+      <h3 style="color: var(--blue); margin: 24px 0 10px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em;">
+        Process 2.0 Sub-Process Breakdown
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Sub-Process ID</th>
+            <th>Sub-Process Name</th>
+            <th>Inputs &amp; Outputs</th>
+            <th>Security &amp; Functional Invariant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2.1</strong></td>
+            <td><strong>Application Intake &amp; Dept Validation</strong></td>
+            <td>Input from E1; validated against D4; inserts pending record into D2.</td>
+            <td>Ensures chosen department ID is one of the 32 valid TU departments.</td>
+          </tr>
+          <tr>
+            <td><strong>2.2</strong></td>
+            <td><strong>Queue Partitioning &amp; Scoping Engine</strong></td>
+            <td>Reads D2; routes scoped subset to P23 or full university queue to P24.</td>
+            <td>Dispatches department-scoped or universal queue.</td>
+          </tr>
+          <tr>
+            <td><strong>2.3</strong></td>
+            <td><strong>Dept Sub-Admin Scoped Review</strong></td>
+            <td>Sub-Admin reviews applicant degree, batch, and credentials for their department only. No role switching permitted.</td>
+            <td>Sub-Admin submits Approve or Reject decision.</td>
+          </tr>
+          <tr>
+            <td><strong>2.4</strong></td>
+            <td><strong>Super Admin Global Review</strong></td>
+            <td>Super Admin inspects pending queue with university-wide school/dept dropdown filters and override capability.</td>
+            <td>Super Admin issues master approval or override.</td>
+          </tr>
+          <tr>
+            <td><strong>2.5</strong></td>
+            <td><strong>Decision Routing &amp; Verification</strong></td>
+            <td>Evaluates decision payload; forks downstream path to P26 (Approved) or P27 (Rejected).</td>
+            <td>Guarantees atomic status resolution.</td>
+          </tr>
+          <tr>
+            <td><strong>2.6</strong></td>
+            <td><strong>Credential Issuance &amp; Account Creation</strong></td>
+            <td>Generates Alumni ID (e.g., TU-ALUM-2019-142), provisions login account in D1, updates status to approved in D2, logs in D8.</td>
+            <td>Alumni receives verified dashboard ID &amp; password.</td>
+          </tr>
+          <tr>
+            <td><strong>2.7</strong></td>
+            <td><strong>Rejection Handling &amp; Notice</strong></td>
+            <td>Updates status to rejected in D2, records rejection reason, logs in D8.</td>
+            <td>Sends status update to applicant with re-application instructions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    Tezpur University Alumni &amp; Student Platform | Level 2 Scoped Verification Architecture
+  </footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#020408',
+        primaryColor: '#1e293b',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#60a5fa',
+        secondaryColor: '#0f172a',
+        tertiaryColor: '#172554',
+        fontFamily: 'DM Sans, sans-serif'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+  </script>
+</body>
+</html>

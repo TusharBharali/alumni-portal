@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 DFD: Sub-Admin Creation &amp; Dept Governance | Tezpur University Alumni Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (typeof mermaid === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"><\/script>');
+    }
+  </script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --card-bg: #090d14;
+      --panel-bg: #0e1522;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(52, 127, 229, 0.4);
+      --blue: #347fe5;
+      --blue-hover: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #030303;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-bar {
+      background: #080c14;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+    .nav-link.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: rgba(52, 127, 229, 0.08);
+    }
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(52, 127, 229, 0.16);
+      color: var(--blue);
+      border-radius: 0;
+    }
+    .diagram-container {
+      background: #020408;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .diagram-container .mermaid {
+      display: inline-block;
+      min-width: 100%;
+      text-align: center;
+    }
+    .diagram-container .mermaid svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    footer {
+      background: #030303;
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Tezpur University Alumni Platform</div>
+      <div class="brand-sub">Architectural Data Flow Diagrams (DFD)</div>
+    </div>
+    <span class="badge">Level 2 Process 3.0</span>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-link">&larr; Master Portal</a>
+    <a href="01_level_0_context.html" class="nav-link">Level 0: Context</a>
+    <a href="02_level_1_system_overview.html" class="nav-link">Level 1: System Overview</a>
+    <a href="03_level_2_registration_verification.html" class="nav-link">Level 2: Scoped Verification</a>
+    <a href="04_level_2_subadmin_departments.html" class="nav-link active">Level 2: Sub-Admin and Depts</a>
+    <a href="05_level_2_alumni_student_flow.html" class="nav-link">Level 2: Alumni and Student Flow</a>
+    <a href="06_project_flow_documentation.html" class="nav-link">Project Flow Documentation</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Level 2 DFD: Process 3.0 Department Governance &amp; Sub-Admin Management</h1>
+          <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px;">
+            Detailed flow of Sub-Admin creation from 32 official TU academic departments, password self-service, and department content management.
+          </p>
+        </div>
+        <span class="badge">32 Departments Full Catalog</span>
+      </div>
+
+      <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    classDef entity fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef process fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef datastore fill:#172554,stroke:#60a5fa,stroke-width:2px,stroke-dasharray: 5 5,color:#93c5fd;
+
+    E5["Super Admin"]:::entity
+    E4["Dept Sub-Admin"]:::entity
+
+    P31(("3.1<br/>Query 32 TU<br/>Academic Depts")):::process
+    P32(("3.2<br/>Sub-Admin Intake<br/>and Conflict Check")):::process
+    P33(("3.3<br/>Role Binding and<br/>Credential Creation")):::process
+    P34(("3.4<br/>Dept Content<br/>Manager (Events/Posts)")):::process
+    P35(("3.5<br/>Password Management<br/>and Security Guard")):::process
+
+    D1[("D1: User Auth Accounts")]:::datastore
+    D4[("D4: Academic Depts Catalog")]:::datastore
+    D5[("D5: Events Datastore")]:::datastore
+    D7[("D7: Stories Datastore")]:::datastore
+    D8[("D8: System Audit Logs")]:::datastore
+
+    P31 --> D4
+    D4 --> P31
+    P31 -- "32 Departments Dropdown" --> E5
+
+    E5 -- "Create Sub-Admin (Name, Dept, Pass)" --> P32
+    P32 --> D1
+    D1 --> P32
+    P32 -- "Validated Input" --> P33
+    P33 -- "Write User (role: dept_admin, deptId)" --> D1
+    P33 -- "Log Sub-Admin Created" --> D8
+    P33 -- "Success Confirmation" --> E5
+
+    E4 -- "Create or Delete Dept Event" --> P34
+    P34 -- "Store Dept Event" --> D5
+    E4 -- "Publish Dept News or Post" --> P34
+    P34 -- "Store Dept Story" --> D7
+    P34 -- "Log Content Modification" --> D8
+
+    E4 -- "Change Password" --> P35
+    E5 -- "Change Password" --> P35
+    P35 --> D1
+    D1 --> P35
+    P35 -- "Update Password Hash" --> D1
+    P35 -- "Log Password Change" --> D8
+        </div>
+      </div>
+
+      <h3 style="color: var(--blue); margin: 24px 0 10px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em;">
+        Process 3.0 Sub-Process Breakdown
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Sub-Process ID</th>
+            <th>Sub-Process Name</th>
+            <th>User / Actor</th>
+            <th>Description &amp; Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3.1</strong></td>
+            <td><strong>Query 32 TU Academic Depts</strong></td>
+            <td>Super Admin</td>
+            <td>Loads complete roster of 32 Tezpur University departments across 4 Schools (Engineering, Sciences, Humanities, Management) from D4 into UI dropdowns.</td>
+          </tr>
+          <tr>
+            <td><strong>3.2</strong></td>
+            <td><strong>Sub-Admin Intake &amp; Conflict Check</strong></td>
+            <td>Super Admin</td>
+            <td>Validates uniqueness of sub-admin email in D1 and ensures selected department ID is valid.</td>
+          </tr>
+          <tr>
+            <td><strong>3.3</strong></td>
+            <td><strong>Role Binding &amp; Credential Creation</strong></td>
+            <td>Super Admin</td>
+            <td>Saves new Sub-Admin user in D1 with <code>role: 'dept_admin'</code> and <code>departmentId</code>. Strictly disables role-switching.</td>
+          </tr>
+          <tr>
+            <td><strong>3.4</strong></td>
+            <td><strong>Dept Content Manager (Events/Posts)</strong></td>
+            <td>Dept Sub-Admin (own dept) / Super Admin (all)</td>
+            <td>Allows department sub-admins to add or remove events, seminars, workshops, and department posts in the frontend. Persists department-tagged content to D5/D7; logs in D8.</td>
+          </tr>
+          <tr>
+            <td><strong>3.5</strong></td>
+            <td><strong>Password Management &amp; Security Guard</strong></td>
+            <td>All Admins (Self-Service)</td>
+            <td>Enables both Super Admin and Sub-Admins to update passwords directly via dedicated self-service panel. Updates hash in D1; logs in D8.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    Tezpur University Alumni &amp; Student Platform | Level 2 Sub-Admin &amp; Department Governance
+  </footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#020408',
+        primaryColor: '#1e293b',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#60a5fa',
+        secondaryColor: '#0f172a',
+        tertiaryColor: '#172554',
+        fontFamily: 'DM Sans, sans-serif'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+  </script>
+</body>
+</html>
