@@ -9,7 +9,7 @@ import {
   EventRSVP,
   JobApplication,
 } from '../admin/types';
-import { alumniSupabase, isSupabaseConfigured } from '../lib/supabase';
+import { alumniSupabase, isSupabaseConfigured, studentSupabase } from '../lib/supabase';
 import type { Database } from '../lib/database.types';
 import {
   PORTAL_STORAGE_KEYS,
@@ -331,6 +331,8 @@ export const AlumniStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
       });
 
       const mappedAlum = mapAlumniRow(authRes.record);
+      writeSessionItem(PORTAL_STORAGE_KEYS.CURRENT_STUDENT, null);
+      if (studentSupabase) void studentSupabase.auth.signOut();
       setCurrentAlumni(mappedAlum);
       await loadFromSupabase(mappedAlum);
       return { success: true };
@@ -355,6 +357,8 @@ export const AlumniStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
       return { success: false, error: 'Invalid password.' };
     }
 
+    writeSessionItem(PORTAL_STORAGE_KEYS.CURRENT_STUDENT, null);
+    if (studentSupabase) void studentSupabase.auth.signOut();
     setCurrentAlumni(record);
     return { success: true };
   };

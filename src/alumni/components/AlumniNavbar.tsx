@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { useAlumniStore } from '../alumniStore';
 
 export const AlumniNavbar: React.FC = () => {
@@ -28,7 +27,7 @@ export const AlumniNavbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Right controls: Alumnus identity, Return to Public Website, Sign Out */}
+      {/* Right controls: Alumnus identity, Sign Out */}
       <div className="flex items-center gap-4">
         {/* Verified Badge */}
         <div
@@ -45,22 +44,6 @@ export const AlumniNavbar: React.FC = () => {
             {currentAlumni.currentDesignation} at {currentAlumni.currentOrganization}
           </span>
         </div>
-
-        {/* Links to other portals */}
-        <Link
-          to="/stories"
-          className="hidden xl:inline-block bg-[#121824] hover:bg-[#1a2333] text-neutral-300 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-neutral-700 transition-colors no-underline"
-          style={{ borderRadius: 0 }}
-        >
-          Live Stories
-        </Link>
-        <Link
-          to="/"
-          className="hidden lg:inline-block bg-[#121824] hover:bg-[#1a2333] text-neutral-300 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-neutral-700 transition-colors no-underline"
-          style={{ borderRadius: 0 }}
-        >
-          Public Site &rarr;
-        </Link>
 
         {/* Sign Out Button */}
         <button

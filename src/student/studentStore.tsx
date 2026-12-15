@@ -11,7 +11,7 @@ import {
   JobApplication,
 } from '../admin/types';
 import { getDepartmentById } from '../admin/departmentsData';
-import { isSupabaseConfigured, studentSupabase } from '../lib/supabase';
+import { alumniSupabase, isSupabaseConfigured, studentSupabase } from '../lib/supabase';
 import type { Database } from '../lib/database.types';
 import {
   PORTAL_STORAGE_KEYS,
@@ -355,6 +355,8 @@ export const StudentStoreProvider: React.FC<{ children: React.ReactNode }> = ({ 
       });
 
       const mappedStudent = mapStudentRow(authRes.record);
+      writeSessionItem(PORTAL_STORAGE_KEYS.CURRENT_ALUMNI, null);
+      if (alumniSupabase) void alumniSupabase.auth.signOut();
       setCurrentStudent(mappedStudent);
       await loadFromSupabase(mappedStudent);
       return { success: true };
@@ -393,6 +395,8 @@ export const StudentStoreProvider: React.FC<{ children: React.ReactNode }> = ({ 
       return { success: false, error: 'Incorrect password.' };
     }
 
+    writeSessionItem(PORTAL_STORAGE_KEYS.CURRENT_ALUMNI, null);
+    if (alumniSupabase) void alumniSupabase.auth.signOut();
     setCurrentStudent(found);
     return { success: true };
   };

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useStudentStore } from './studentStore';
 import { TEZPUR_UNIVERSITY_DEPARTMENTS } from '../admin/departmentsData';
 import { TopRibbon } from '../components/Ribbons';
@@ -102,11 +102,9 @@ export const StudentLogin: React.FC = () => {
         <div className="w-full max-w-xl bg-[#0c1017] border border-neutral-800 p-6 sm:p-8" style={{ borderRadius: 0 }}>
           {/* Header lockup */}
           <div className="text-center pb-6 border-b border-neutral-800">
-            <Link to="/" className="inline-block no-underline">
-              <div className="w-16 h-16 mx-auto mb-3">
-                <img src="/tulogo.png" alt="Tezpur University Crest" className="w-full h-full object-contain" />
-              </div>
-            </Link>
+            <div className="w-16 h-16 mx-auto mb-3">
+              <img src="/tulogo.png" alt="Tezpur University Crest" className="w-full h-full object-contain" />
+            </div>
             <h1 className="text-2xl font-bold tracking-tight text-white">
               Student Network Gateway
             </h1>
@@ -428,11 +426,8 @@ export const StudentLogin: React.FC = () => {
             </div>
           )}
 
-          {/* Bottom navigation */}
-          <div className="mt-6 pt-4 border-t border-neutral-800 flex items-center justify-center text-xs text-neutral-400">
-            <Link to="/" className="text-neutral-400 hover:text-white transition-colors">
-              &larr; Back to Public Website
-            </Link>
+          <div className="mt-6 pt-4 border-t border-neutral-800 text-center text-[11px] text-neutral-500">
+            Authorized Tezpur University Students Only
           </div>
         </div>
       </div>

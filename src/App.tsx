@@ -10,6 +10,8 @@ import AdminApp from './admin/AdminApp';
 import AlumniApp from './alumni/AlumniApp';
 import StudentApp from './student/StudentApp';
 import { hydratePublicPortalFromSupabase } from './shared/supabasePortal';
+import { PORTAL_STORAGE_KEYS, readSessionItem, subscribePortalStorage } from './shared/portalStorage';
+import type { AlumniRecord, StudentRecord } from './admin/types';
 
 // Automatically scrolls to top on route change
 const ScrollToTop: React.FC = () => {
@@ -24,14 +26,33 @@ const ScrollToTop: React.FC = () => {
 
 const AppContent: React.FC = () => {
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
+  const [activeStudent, setActiveStudent] = useState<StudentRecord | null>(() =>
+    readSessionItem<StudentRecord>(PORTAL_STORAGE_KEYS.CURRENT_STUDENT)
+  );
+  const [activeAlumni, setActiveAlumni] = useState<AlumniRecord | null>(() =>
+    readSessionItem<AlumniRecord>(PORTAL_STORAGE_KEYS.CURRENT_ALUMNI)
+  );
   const location = useLocation();
 
   useEffect(() => {
+    const syncSessions = () => {
+      setActiveStudent(readSessionItem<StudentRecord>(PORTAL_STORAGE_KEYS.CURRENT_STUDENT));
+      setActiveAlumni(readSessionItem<AlumniRecord>(PORTAL_STORAGE_KEYS.CURRENT_ALUMNI));
+    };
+    syncSessions();
+    return subscribePortalStorage(
+      [PORTAL_STORAGE_KEYS.CURRENT_STUDENT, PORTAL_STORAGE_KEYS.CURRENT_ALUMNI],
+      syncSessions
+    );
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (activeStudent || activeAlumni) return;
     const params = new URLSearchParams(location.search);
     if (params.get('join') === '1') {
       setIsJoinModalOpen(true);
     }
-  }, [location.search]);
+  }, [location.search, activeStudent, activeAlumni]);
 
   const handleOpenJoin = () => setIsJoinModalOpen(true);
   const handleCloseJoin = () => setIsJoinModalOpen(false);
@@ -64,6 +85,29 @@ const AppContent: React.FC = () => {
         <StudentApp />
       </>
     );
+  }
+
+  // Logged-in Students cannot access the Public Portal
+  if (activeStudent) {
+    const targetPath =
+      location.pathname === '/about'
+        ? '/student/about'
+        : location.pathname === '/stories'
+          ? '/student/stories'
+          : location.pathname === '/events'
+            ? '/student/events'
+            : location.pathname === '/jobs'
+              ? '/student/jobs'
+              : location.pathname === '/mentors' || location.pathname === '/mentorship'
+                ? '/student/mentorship'
+                : '/student';
+    return <Navigate to={targetPath} replace />;
+  }
+
+  // Logged-in Alumni cannot access the Public Portal
+  if (activeAlumni) {
+    const targetPath = location.pathname === '/stories' ? '/alumni/stories' : '/alumni';
+    return <Navigate to={targetPath} replace />;
   }
 
   return (

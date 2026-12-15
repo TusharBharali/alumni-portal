@@ -88,6 +88,7 @@ export function writeSessionItem<T>(key: string, value: T | null): void {
     } else {
       localStorage.removeItem(key);
     }
+    window.dispatchEvent(new CustomEvent(PORTAL_STORAGE_EVENT, { detail: { key } }));
   } catch {
     // Ignore storage errors
   }

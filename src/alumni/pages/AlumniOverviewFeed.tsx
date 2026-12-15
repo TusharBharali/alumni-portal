@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { useAlumniStore } from '../alumniStore';
 import { AlumniTab } from '../components/AlumniSidebar';
 
@@ -260,13 +259,14 @@ export const AlumniOverviewFeed: React.FC<AlumniOverviewFeedProps> = ({ onNaviga
                 <div className="text-[11px] text-neutral-400">Find batchmates &amp; peers across all departments</div>
               </button>
 
-              <Link
-                to="/stories"
-                className="w-full text-left bg-[#080b11] hover:bg-[#121824] p-2.5 text-xs text-blue-400 border border-neutral-800 transition-colors no-underline block"
+              <button
+                type="button"
+                onClick={() => onNavigate('stories')}
+                className="w-full text-left bg-[#080b11] hover:bg-[#121824] p-2.5 text-xs text-blue-400 border border-neutral-800 transition-colors cursor-pointer block"
                 style={{ borderRadius: 0 }}
               >
-                Preview Live Public Stories Page &rarr;
-              </Link>
+                View Published Alumni Stories &rarr;
+              </button>
             </div>
           </div>
         </div>

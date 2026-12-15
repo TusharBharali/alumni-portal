@@ -69,7 +69,6 @@ export const StudentFooter: React.FC = () => {
           <Link to="/student/jobs">Active Job Openings</Link>
           <Link to="/student/mentorship">Book a Mentorship Session</Link>
           <Link to="/student/stories">Alumni Career Guidance</Link>
-          <Link to="/">Public Network Site</Link>
         </div>
 
         {/* Student Support */}
@@ -77,7 +76,7 @@ export const StudentFooter: React.FC = () => {
           <h4>Community &amp; Support</h4>
           <Link to="/student/about">About the Network</Link>
           <Link to="/student/mentorship">Mentorship Directory</Link>
-          <Link to="/">Public Website</Link>
+          <Link to="/student/events">Event Calendar</Link>
         </div>
 
         {/* Contact Info */}

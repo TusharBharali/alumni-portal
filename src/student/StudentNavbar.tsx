@@ -218,16 +218,6 @@ export const StudentNavbar: React.FC = () => {
 
                       <div className="border-t border-neutral-800 my-1"></div>
 
-                      <Link
-                        to="/"
-                        onClick={() => setDropdownOpen(false)}
-                        className="w-full text-left px-4 py-2 text-xs text-neutral-400 hover:text-white hover:bg-[#121824] transition-colors no-underline block"
-                      >
-                        Public Website &rarr;
-                      </Link>
-
-                      <div className="border-t border-neutral-800 my-1"></div>
-
                       <button
                         type="button"
                         onClick={() => {

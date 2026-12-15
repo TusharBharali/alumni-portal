@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAlumniStore } from '../alumniStore';
+import JoinModal from '../../components/JoinModal';
 
 export const AlumniLogin: React.FC = () => {
   const { login } = useAlumniStore();
@@ -8,6 +9,7 @@ export const AlumniLogin: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [joinModalOpen, setJoinModalOpen] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,18 +86,19 @@ export const AlumniLogin: React.FC = () => {
           </button>
         </form>
 
-        {/* Return to website & cross-portal links */}
+        {/* Registration & student portal links (no public portal access) */}
         <div className="mt-4 flex flex-col gap-2 text-center">
           <div className="text-xs text-neutral-400">
             Not registered yet?{' '}
-            <Link to="/?join=1" className="text-blue-400 hover:text-blue-300 font-semibold">
+            <button
+              type="button"
+              onClick={() => setJoinModalOpen(true)}
+              className="text-blue-400 hover:text-blue-300 font-semibold bg-transparent border-0 p-0 cursor-pointer"
+            >
               Register for Alumni Verification &rarr;
-            </Link>
+            </button>
           </div>
-          <div className="flex items-center justify-between pt-2 text-xs text-neutral-400">
-            <Link to="/" className="text-neutral-400 hover:text-white transition-colors">
-              &larr; Public Website
-            </Link>
+          <div className="flex items-center justify-center pt-2 text-xs text-neutral-400">
             <Link to="/student" className="text-blue-400 hover:text-blue-300 transition-colors">
               Student Portal &rarr;
             </Link>
@@ -129,6 +132,7 @@ export const AlumniLogin: React.FC = () => {
           </div>
         </div>
       </div>
+      <JoinModal isOpen={joinModalOpen} onClose={() => setJoinModalOpen(false)} />
     </div>
   );
 };
